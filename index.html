@@ -1,0 +1,205 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Антикоррупционная культура</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600&display=swap">
+<style>
+/* Layout: one centered column, one question per screen; navy and teal with amber for the active choice */
+:root {
+  --bg: #F6F4EE;
+  --surface: #FFFFFF;
+  --surface-2: #E9E6DB;
+  --fg: #12263A;
+  --muted: #55627A;
+  --accent: #166A66;
+  --accent-fg: #FFFFFF;
+  --pick: #E3A72F;
+  --pick-bg: #FBF1D9;
+  --line: #D5D1C3;
+  --ok: #1B7A45;
+  --bad: #B3402F;
+  --head: 'Rubik', Arial, sans-serif;
+  --text: 'Nunito Sans', Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0F1D2B; --surface: #172A3D; --surface-2: #1F3550; --fg: #EEF1F5; --muted: #A9B6C6;
+    --accent: #3FB5AE; --accent-fg: #0F1D2B; --pick: #E3A72F; --pick-bg: #3A3220; --line: #2C4560;
+    --ok: #55C98A; --bad: #F08A78; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0F1D2B; --surface: #172A3D; --surface-2: #1F3550; --fg: #EEF1F5; --muted: #A9B6C6;
+  --accent: #3FB5AE; --accent-fg: #0F1D2B; --pick: #E3A72F; --pick-bg: #3A3220; --line: #2C4560;
+  --ok: #55C98A; --bad: #F08A78; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 18px; line-height: 1.5;
+  padding-block: 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
+h1, h2 { font-family: var(--head); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(28px, 6vw, 40px); }
+h2 { font-size: clamp(22px, 4.6vw, 28px); }
+p { margin: 0; }
+.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
+.facts { display: flex; gap: 12px; flex-wrap: wrap; }
+.fact { background: var(--surface-2); border-radius: 999px; padding: 6px 16px; font-size: 16px; font-weight: 600; }
+button { font: inherit; cursor: pointer; }
+button:focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
+.btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 10px; padding: 14px 24px; font-weight: 700; font-size: 18px; }
+.btn:hover:not(:disabled) { filter: brightness(1.08); }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
+.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.progress { display: flex; flex-direction: column; gap: 8px; }
+.track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.fill { height: 100%; background: var(--accent); width: 0; transition: width .25s ease; }
+.count { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--muted); }
+.opts { display: flex; flex-direction: column; gap: 12px; }
+.opt { display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%; min-width: 0;
+  background: var(--surface); color: var(--fg); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+.opt:hover { border-color: var(--accent); }
+.opt .l { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+.opt .t { min-width: 0; overflow-wrap: anywhere; padding-top: 2px; }
+.opt[aria-pressed="true"] { border-color: var(--pick); background: var(--pick-bg); }
+.opt[aria-pressed="true"] .l { background: var(--pick); color: #12263A; }
+.score { display: flex; align-items: baseline; gap: 10px; font-family: var(--head); font-weight: 600; }
+.score .big { font-size: clamp(64px, 16vw, 96px); line-height: 1; color: var(--accent); }
+.score .of { font-size: clamp(24px, 6vw, 32px); color: var(--muted); }
+.review { display: flex; flex-direction: column; gap: 14px; }
+.item { border-left: 4px solid var(--bad); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 4px; }
+.item .q { font-weight: 700; }
+.item .mine { color: var(--bad); font-size: 16px; }
+.item .right { color: var(--ok); font-size: 16px; font-weight: 600; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+</style>
+
+<main class="wrap">
+  <section id="start" class="panel">
+    <p class="eyebrow">Основы антикоррупционной культуры</p>
+    <h1>Тест: формирование антикоррупционной культуры</h1>
+    <div><button class="btn" id="go">Начать тест</button></div>
+  </section>
+
+  <section id="quiz" hidden>
+    <div class="panel">
+      <div class="progress">
+        <div class="count"><span id="num">Вопрос 1 из 20</span><span id="done">Отвечено: 0</span></div>
+        <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+      </div>
+      <h2 id="qtext"></h2>
+      <div class="opts" id="opts"></div>
+      <div class="row">
+        <button class="btn ghost" id="back">Назад</button>
+        <button class="btn" id="next" disabled>Далее</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="panel" hidden>
+    <p class="eyebrow">Результат</p>
+    <div class="score" aria-live="polite"><span class="big" id="sc">0</span><span class="of">из 20</span></div>
+    <p id="msg"></p>
+    <div class="row" style="justify-content:flex-start">
+      <button class="btn" id="again">Пройти ещё раз</button>
+      <button class="btn ghost" id="toggle">Показать разбор ошибок</button>
+    </div>
+    <div class="review" id="review" hidden></div>
+  </section>
+</main>
+
+<script>
+var Q = [
+ {q:"От латинского «corruptio» слово «коррупция» происходит со значением:", o:["закон","порча, подкуп","власть","выгода"], a:1},
+ {q:"Какой шкалой измеряется Индекс восприятия коррупции Transparency International?", o:["от 1 до 10","от 0 до 10","от 0 до 100","от 1 до 1000"], a:2},
+ {q:"К какой группе причин коррупции относится правовой нигилизм?", o:["экономической","политической","правовой","социально-психологической"], a:3},
+ {q:"Получение взятки, дача взятки и посредничество в ней относятся к форме коррупции, которая называется:", o:["взяточничество","непотизм","фаворитизм","лоббизм"], a:0},
+ {q:"Непотизм и фаворитизм — это:", o:["незаконное обогащение","коммерческий подкуп","покровительство родственникам и знакомым","нецелевое расходование бюджета"], a:2},
+ {q:"Коррупцию в предпринимательстве, при госзакупках и выдаче разрешений называют:", o:["бытовой","деловой","политической","верхушечной"], a:1},
+ {q:"Что относится к экономическим последствиям коррупции?", o:["рост правосознания","снижение цен","повышение качества услуг","неэффективное расходование бюджетных средств"], a:3},
+ {q:"Антикоррупционная культура — это:", o:["только система наказаний за взятки","совокупность знаний, ценностей, норм и моделей поведения, при которых коррупция неприемлема","деятельность одной службы","перечень запретов для госслужащих"], a:1},
+ {q:"Какие три компонента включает антикоррупционная культура?", o:["страх, контроль, наказание","закон, суд, полиция","знания, ценности, поведение","образование, доход, должность"], a:2},
+ {q:"Закон «О противодействии коррупции» в Казахстане имеет номер и дату:", o:["№ 410-V от 18 ноября 2015 года","№ 802 от 2 февраля 2022 года","№ 410-V от 2 февраля 2022 года","№ 802 от 18 ноября 2015 года"], a:0},
+ {q:"На какой период утверждена действующая Концепция антикоррупционной политики Казахстана?", o:["2015–2025","2022–2026","2020–2030","2018–2022"], a:1},
+ {q:"Какая мера противодействия коррупции предполагает декларирование доходов и имущества?", o:["антикоррупционный мониторинг","анализ коррупционных рисков","финансовый контроль","антикоррупционные стандарты"], a:2},
+ {q:"Конфликт интересов — это ситуация, когда:", o:["человек получил взятку","два чиновника спорят о полномочиях","работник уволен без причины","личный интерес влияет на исполнение должностных обязанностей"], a:3},
+ {q:"Уполномоченный орган по противодействию коррупции в Казахстане:", o:["Агентство по противодействию коррупции (Антикоррупционная служба)","Министерство финансов","Верховный суд","Национальный банк"], a:0},
+ {q:"С чего, по презентации, начинается формирование нетерпимости к коррупции?", o:["с работы","с семьи","с армии","с СМИ"], a:1},
+ {q:"Как портал eGov помогает снижать коррупционные риски?", o:["повышает налоги","заменяет суды","закрывает доступ к информации","переводит услуги в онлайн и снижает личный контакт с чиновником"], a:3},
+ {q:"Какие виды ответственности предусмотрены за коррупционные правонарушения?", o:["только уголовная","только административная","дисциплинарная, административная и уголовная","только гражданско-правовая"], a:2},
+ {q:"В каком случае взяткодатель освобождается от ответственности?", o:["если взятка небольшая","если прошло много времени","если он является студентом","если у него вымогали взятку или он добровольно сообщил о случившемся"], a:3},
+ {q:"По какому единому номеру можно сообщить о коррупции в Антикоррупционную службу?", o:["102","112","1424","109"], a:2},
+ {q:"Какая дата отмечается как Международный день борьбы с коррупцией?", o:["9 декабря","10 декабря","31 октября","1 января"], a:0}
+];
+var LET = ["А","Б","В","Г"];
+var cur = 0, picks = [], order = [];
+var $ = function (id) { return document.getElementById(id); };
+
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+function show(id) { ["start", "quiz", "result"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+
+function begin() {
+  picks = Q.map(function () { return -1; });
+  order = Q.map(function () { return shuffle([0, 1, 2, 3]); });
+  cur = 0; show("quiz"); render();
+}
+function answered() { return picks.filter(function (p) { return p >= 0; }).length; }
+
+function render() {
+  var q = Q[cur];
+  $("num").textContent = "Вопрос " + (cur + 1) + " из " + Q.length;
+  $("done").textContent = "Отвечено: " + answered();
+  $("fill").style.width = (cur / Q.length * 100) + "%";
+  $("qtext").textContent = q.q;
+  var box = $("opts"); box.innerHTML = "";
+  order[cur].forEach(function (orig, pos) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "opt";
+    b.setAttribute("aria-pressed", picks[cur] === orig ? "true" : "false");
+    var l = document.createElement("span"); l.className = "l"; l.textContent = LET[pos];
+    var t = document.createElement("span"); t.className = "t"; t.textContent = q.o[orig];
+    b.appendChild(l); b.appendChild(t);
+    b.addEventListener("click", function () { picks[cur] = orig; render(); });
+    box.appendChild(b);
+  });
+  $("back").disabled = cur === 0;
+  $("next").disabled = picks[cur] < 0;
+  $("next").textContent = cur === Q.length - 1 ? "Завершить" : "Далее";
+}
+
+function finish() {
+  var score = 0, wrong = [];
+  Q.forEach(function (q, i) { if (picks[i] === q.a) score++; else wrong.push(i); });
+  $("sc").textContent = score;
+  var m = score >= 18 ? "Отличный результат." : score >= 15 ? "Хороший результат." : score >= 10 ? "Неплохо, но материал стоит повторить." : "Стоит ещё раз просмотреть презентацию.";
+  $("msg").textContent = m + " Верных ответов: " + score + " из " + Q.length + ".";
+  var rv = $("review"); rv.innerHTML = "";
+  if (!wrong.length) {
+    var ok = document.createElement("p"); ok.textContent = "Ошибок нет, все ответы верные."; rv.appendChild(ok);
+  }
+  wrong.forEach(function (i) {
+    var d = document.createElement("div"); d.className = "item";
+    var a = document.createElement("p"); a.className = "q"; a.textContent = (i + 1) + ". " + Q[i].q;
+    var b = document.createElement("p"); b.className = "mine"; b.textContent = "Ваш ответ: " + Q[i].o[picks[i]];
+    var c = document.createElement("p"); c.className = "right"; c.textContent = "Верно: " + Q[i].o[Q[i].a];
+    d.appendChild(a); d.appendChild(b); d.appendChild(c); rv.appendChild(d);
+  });
+  rv.hidden = true; $("toggle").textContent = "Показать разбор ошибок";
+  show("result");
+}
+
+$("go").addEventListener("click", begin);
+$("again").addEventListener("click", begin);
+$("back").addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
+$("next").addEventListener("click", function () { if (cur < Q.length - 1) { cur++; render(); } else { finish(); } });
+$("toggle").addEventListener("click", function () {
+  var rv = $("review"); rv.hidden = !rv.hidden;
+  $("toggle").textContent = rv.hidden ? "Показать разбор ошибок" : "Скрыть разбор ошибок";
+});
+</script>
+
+</body></html>
