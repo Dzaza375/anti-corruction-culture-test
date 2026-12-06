@@ -1,205 +1,414 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Антикоррупционная культура</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700&family=Rubik:wght@500;600&display=swap">
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тест: психологические особенности коррупционного поведения</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@500;700&family=Oswald:wght@500..700&display=swap" rel="stylesheet">
 <style>
-/* Layout: one centered column, one question per screen; navy and teal with amber for the active choice */
-:root {
-  --bg: #F6F4EE;
-  --surface: #FFFFFF;
-  --surface-2: #E9E6DB;
-  --fg: #12263A;
-  --muted: #55627A;
-  --accent: #166A66;
-  --accent-fg: #FFFFFF;
-  --pick: #E3A72F;
-  --pick-bg: #FBF1D9;
-  --line: #D5D1C3;
-  --ok: #1B7A45;
-  --bad: #B3402F;
-  --head: 'Rubik', Arial, sans-serif;
-  --text: 'Nunito Sans', Arial, sans-serif;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0F1D2B; --surface: #172A3D; --surface-2: #1F3550; --fg: #EEF1F5; --muted: #A9B6C6;
-    --accent: #3FB5AE; --accent-fg: #0F1D2B; --pick: #E3A72F; --pick-bg: #3A3220; --line: #2C4560;
-    --ok: #55C98A; --bad: #F08A78; color-scheme: dark;
+  :root {
+    --ink: #111111;
+    --paper: #EDEDEA;
+    --red: #C62A10;
+    --hi: #F2E15B;
+    --mute: #4A4A46;
   }
-}
-:root[data-theme="dark"] {
-  --bg: #0F1D2B; --surface: #172A3D; --surface-2: #1F3550; --fg: #EEF1F5; --muted: #A9B6C6;
-  --accent: #3FB5AE; --accent-fg: #0F1D2B; --pick: #E3A72F; --pick-bg: #3A3220; --line: #2C4560;
-  --ok: #55C98A; --bad: #F08A78; color-scheme: dark;
-}
-body { background: var(--bg); color: var(--fg); font-family: var(--text); font-size: 18px; line-height: 1.5;
-  padding-block: 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
-.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px; }
-h1, h2 { font-family: var(--head); font-weight: 600; line-height: 1.15; text-wrap: balance; margin: 0; }
-h1 { font-size: clamp(28px, 6vw, 40px); }
-h2 { font-size: clamp(22px, 4.6vw, 28px); }
-p { margin: 0; }
-.eyebrow { font-size: 14px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
-.muted { color: var(--muted); }
-.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 28px; display: flex; flex-direction: column; gap: 20px; }
-.facts { display: flex; gap: 12px; flex-wrap: wrap; }
-.fact { background: var(--surface-2); border-radius: 999px; padding: 6px 16px; font-size: 16px; font-weight: 600; }
-button { font: inherit; cursor: pointer; }
-button:focus-visible { outline: 3px solid var(--pick); outline-offset: 2px; }
-.btn { background: var(--accent); color: var(--accent-fg); border: 0; border-radius: 10px; padding: 14px 24px; font-weight: 700; font-size: 18px; }
-.btn:hover:not(:disabled) { filter: brightness(1.08); }
-.btn:disabled { opacity: .4; cursor: not-allowed; }
-.btn.ghost { background: transparent; color: var(--fg); border: 1.5px solid var(--line); }
-.row { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
-.progress { display: flex; flex-direction: column; gap: 8px; }
-.track { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
-.fill { height: 100%; background: var(--accent); width: 0; transition: width .25s ease; }
-.count { display: flex; justify-content: space-between; font-size: 15px; font-weight: 600; color: var(--muted); }
-.opts { display: flex; flex-direction: column; gap: 12px; }
-.opt { display: flex; gap: 14px; align-items: flex-start; text-align: left; width: 100%; min-width: 0;
-  background: var(--surface); color: var(--fg); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
-.opt:hover { border-color: var(--accent); }
-.opt .l { flex: none; width: 30px; height: 30px; border-radius: 50%; background: var(--surface-2); display: grid; place-items: center; font-weight: 700; font-size: 15px; }
-.opt .t { min-width: 0; overflow-wrap: anywhere; padding-top: 2px; }
-.opt[aria-pressed="true"] { border-color: var(--pick); background: var(--pick-bg); }
-.opt[aria-pressed="true"] .l { background: var(--pick); color: #12263A; }
-.score { display: flex; align-items: baseline; gap: 10px; font-family: var(--head); font-weight: 600; }
-.score .big { font-size: clamp(64px, 16vw, 96px); line-height: 1; color: var(--accent); }
-.score .of { font-size: clamp(24px, 6vw, 32px); color: var(--muted); }
-.review { display: flex; flex-direction: column; gap: 14px; }
-.item { border-left: 4px solid var(--bad); padding: 4px 0 4px 16px; display: flex; flex-direction: column; gap: 4px; }
-.item .q { font-weight: 700; }
-.item .mine { color: var(--bad); font-size: 16px; }
-.item .right { color: var(--ok); font-size: 16px; font-weight: 600; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-@media (prefers-reduced-motion: reduce) { .fill { transition: none; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'IBM Plex Sans', Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.45;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: clamp(20px, 4vw, 56px) clamp(16px, 4vw, 40px) 90px; }
+  h1, h2, h3 { font-family: 'Oswald', 'Arial Narrow', Arial, sans-serif; margin: 0; line-height: 1.04; }
+  .tag { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 14px; letter-spacing: 0.12em; color: var(--red); margin: 0; }
+  .mono { font-family: 'JetBrains Mono', 'Courier New', monospace; }
+
+  /* верхняя полоса */
+  .top { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 2px solid var(--ink); padding-bottom: 14px; margin-bottom: 22px; }
+  .top h2 { font-size: clamp(30px, 5vw, 48px); font-weight: 700; }
+  .top .tag { text-align: right; }
+
+  /* прогресс */
+  .progress { display: grid; grid-template-columns: repeat(20, 1fr); gap: 4px; margin-bottom: clamp(24px, 4vw, 40px); }
+  .progress i { display: block; height: 8px; background: #C9C9C4; }
+  .progress i.done { background: var(--ink); }
+  .progress i.now { background: var(--red); }
+
+  /* вопрос */
+  .qtext { font-size: clamp(21px, 2.8vw, 31px); font-weight: 600; line-height: 1.3; margin: 0 0 clamp(22px, 3vw, 34px); max-width: 880px; }
+  .opts { border-bottom: 2px solid var(--ink); }
+  .opt {
+    display: flex; gap: 18px; align-items: flex-start; width: 100%;
+    background: transparent; color: inherit; border: 0; border-top: 2px solid var(--ink);
+    padding: 16px 10px; margin: 0; text-align: left; cursor: pointer;
+    font: inherit; font-size: clamp(17px, 2vw, 21px); line-height: 1.4;
+  }
+  .opt:hover { background: rgba(17, 17, 17, 0.06); }
+  .opt .let { flex: 0 0 2.2rem; font-family: 'Oswald', Arial, sans-serif; font-weight: 700; font-size: 1.7rem; line-height: 1.05; color: var(--red); }
+  .opt.sel { background: var(--ink); color: var(--paper); }
+  .opt.sel .let { color: var(--hi); }
+  .opt:focus-visible, .btn:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+
+  .nav { display: flex; justify-content: space-between; gap: 12px; margin-top: 28px; flex-wrap: wrap; }
+  .btn {
+    font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 15px; letter-spacing: 0.1em;
+    background: var(--ink); color: var(--paper); border: 2px solid var(--ink); padding: 16px 26px; cursor: pointer;
+  }
+  .btn:hover:not(:disabled) { background: var(--red); border-color: var(--red); }
+  .btn.ghost { background: transparent; color: var(--ink); }
+  .btn.ghost:hover:not(:disabled) { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+  .hint { color: var(--mute); font-size: 14px; margin-top: 18px; }
+
+  /* стартовый экран */
+  .intro h1 { font-size: clamp(40px, 8.4vw, 96px); font-weight: 700; margin: 18px 0 28px; }
+  .intro h1 span { color: var(--red); }
+  .intro .lead { font-size: clamp(18px, 2.2vw, 22px); max-width: 720px; margin: 0 0 30px; }
+  .facts { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin-bottom: 34px; }
+  .fact { padding: 16px 18px 18px 0; }
+  .fact + .fact { padding-left: 18px; border-left: 2px solid var(--ink); }
+  .fact b { display: block; font-family: 'Oswald', Arial, sans-serif; font-size: clamp(36px, 6vw, 60px); line-height: 1; }
+  .fact span { color: var(--mute); font-size: 15px; }
+  .bars { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; margin-bottom: 26px; }
+  .bars div { height: 12px; background: var(--ink); }
+  .bars .y { background: var(--hi); }
+
+  /* результат */
+  .scorebox { background: var(--ink); color: var(--paper); padding: clamp(22px, 4vw, 44px); margin-bottom: 34px; }
+  .scorebox .tag { color: var(--hi); }
+  .score { font-family: 'Oswald', Arial, sans-serif; font-weight: 700; font-size: clamp(88px, 20vw, 210px); line-height: 1; margin: 10px 0 0; }
+  .score small { font-size: 0.34em; font-weight: 500; color: var(--hi); margin-left: 0.15em; }
+  .scorebox p { margin: 10px 0 0; font-size: clamp(17px, 2vw, 21px); }
+  .rtitle { font-size: clamp(28px, 4.4vw, 44px); font-weight: 700; margin: 0 0 6px; }
+  .review { border-bottom: 2px solid var(--ink); margin-top: 18px; }
+  .rv { border-top: 2px solid var(--ink); padding: 20px 0 22px; display: grid; grid-template-columns: 64px 1fr; gap: 6px 16px; }
+  .rv .num { font-family: 'Oswald', Arial, sans-serif; font-weight: 700; font-size: 38px; line-height: 1; }
+  .rv .meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .badge { font-family: 'JetBrains Mono', 'Courier New', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.1em; padding: 5px 10px; }
+  .badge.ok { background: var(--ink); color: var(--hi); }
+  .badge.bad { background: var(--red); color: #fff; }
+  .rv .q { font-weight: 600; font-size: 19px; margin: 0 0 12px; }
+  .ans { margin: 4px 0; font-size: 17px; }
+  .ans .lab { font-family: 'JetBrains Mono', 'Courier New', monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em; color: var(--mute); display: block; }
+  .ans.right { border-left: 6px solid var(--ink); padding: 4px 0 4px 12px; }
+  .ans.wrong { border-left: 6px solid var(--red); padding: 4px 0 4px 12px; text-decoration: line-through; text-decoration-color: var(--red); }
+  .ans.wrong .lab { text-decoration: none; display: inline-block; }
+
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .facts { grid-template-columns: 1fr; }
+    .fact + .fact { padding-left: 0; border-left: 0; border-top: 2px solid var(--ink); }
+    .fact { padding: 14px 0; }
+    .rv { grid-template-columns: 1fr; }
+    .opt { gap: 12px; padding: 14px 6px; }
+    .btn { padding: 15px 18px; font-size: 14px; flex: 1; }
+  }
+  @media print {
+    .btn, .bars, .progress { display: none; }
+    .scorebox { background: #fff; color: #000; border: 2px solid #000; }
+    .scorebox .tag, .score small { color: #000; }
+  }
 </style>
-
-<main class="wrap">
-  <section id="start" class="panel">
-    <p class="eyebrow">Основы антикоррупционной культуры</p>
-    <h1>Тест: формирование антикоррупционной культуры</h1>
-    <div><button class="btn" id="go">Начать тест</button></div>
-  </section>
-
-  <section id="quiz" hidden>
-    <div class="panel">
-      <div class="progress">
-        <div class="count"><span id="num">Вопрос 1 из 20</span><span id="done">Отвечено: 0</span></div>
-        <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
-      </div>
-      <h2 id="qtext"></h2>
-      <div class="opts" id="opts"></div>
-      <div class="row">
-        <button class="btn ghost" id="back">Назад</button>
-        <button class="btn" id="next" disabled>Далее</button>
-      </div>
-    </div>
-  </section>
-
-  <section id="result" class="panel" hidden>
-    <p class="eyebrow">Результат</p>
-    <div class="score" aria-live="polite"><span class="big" id="sc">0</span><span class="of">из 20</span></div>
-    <p id="msg"></p>
-    <div class="row" style="justify-content:flex-start">
-      <button class="btn" id="again">Пройти ещё раз</button>
-      <button class="btn ghost" id="toggle">Показать разбор ошибок</button>
-    </div>
-    <div class="review" id="review" hidden></div>
-  </section>
-</main>
+</head>
+<body>
+<main class="wrap" id="app" aria-live="polite"></main>
 
 <script>
-var Q = [
- {q:"От латинского «corruptio» слово «коррупция» происходит со значением:", o:["закон","порча, подкуп","власть","выгода"], a:1},
- {q:"Какой шкалой измеряется Индекс восприятия коррупции Transparency International?", o:["от 1 до 10","от 0 до 10","от 0 до 100","от 1 до 1000"], a:2},
- {q:"К какой группе причин коррупции относится правовой нигилизм?", o:["экономической","политической","правовой","социально-психологической"], a:3},
- {q:"Получение взятки, дача взятки и посредничество в ней относятся к форме коррупции, которая называется:", o:["взяточничество","непотизм","фаворитизм","лоббизм"], a:0},
- {q:"Непотизм и фаворитизм — это:", o:["незаконное обогащение","коммерческий подкуп","покровительство родственникам и знакомым","нецелевое расходование бюджета"], a:2},
- {q:"Коррупцию в предпринимательстве, при госзакупках и выдаче разрешений называют:", o:["бытовой","деловой","политической","верхушечной"], a:1},
- {q:"Что относится к экономическим последствиям коррупции?", o:["рост правосознания","снижение цен","повышение качества услуг","неэффективное расходование бюджетных средств"], a:3},
- {q:"Антикоррупционная культура — это:", o:["только система наказаний за взятки","совокупность знаний, ценностей, норм и моделей поведения, при которых коррупция неприемлема","деятельность одной службы","перечень запретов для госслужащих"], a:1},
- {q:"Какие три компонента включает антикоррупционная культура?", o:["страх, контроль, наказание","закон, суд, полиция","знания, ценности, поведение","образование, доход, должность"], a:2},
- {q:"Закон «О противодействии коррупции» в Казахстане имеет номер и дату:", o:["№ 410-V от 18 ноября 2015 года","№ 802 от 2 февраля 2022 года","№ 410-V от 2 февраля 2022 года","№ 802 от 18 ноября 2015 года"], a:0},
- {q:"На какой период утверждена действующая Концепция антикоррупционной политики Казахстана?", o:["2015–2025","2022–2026","2020–2030","2018–2022"], a:1},
- {q:"Какая мера противодействия коррупции предполагает декларирование доходов и имущества?", o:["антикоррупционный мониторинг","анализ коррупционных рисков","финансовый контроль","антикоррупционные стандарты"], a:2},
- {q:"Конфликт интересов — это ситуация, когда:", o:["человек получил взятку","два чиновника спорят о полномочиях","работник уволен без причины","личный интерес влияет на исполнение должностных обязанностей"], a:3},
- {q:"Уполномоченный орган по противодействию коррупции в Казахстане:", o:["Агентство по противодействию коррупции (Антикоррупционная служба)","Министерство финансов","Верховный суд","Национальный банк"], a:0},
- {q:"С чего, по презентации, начинается формирование нетерпимости к коррупции?", o:["с работы","с семьи","с армии","с СМИ"], a:1},
- {q:"Как портал eGov помогает снижать коррупционные риски?", o:["повышает налоги","заменяет суды","закрывает доступ к информации","переводит услуги в онлайн и снижает личный контакт с чиновником"], a:3},
- {q:"Какие виды ответственности предусмотрены за коррупционные правонарушения?", o:["только уголовная","только административная","дисциплинарная, административная и уголовная","только гражданско-правовая"], a:2},
- {q:"В каком случае взяткодатель освобождается от ответственности?", o:["если взятка небольшая","если прошло много времени","если он является студентом","если у него вымогали взятку или он добровольно сообщил о случившемся"], a:3},
- {q:"По какому единому номеру можно сообщить о коррупции в Антикоррупционную службу?", o:["102","112","1424","109"], a:2},
- {q:"Какая дата отмечается как Международный день борьбы с коррупцией?", o:["9 декабря","10 декабря","31 октября","1 января"], a:0}
-];
-var LET = ["А","Б","В","Г"];
-var cur = 0, picks = [], order = [];
-var $ = function (id) { return document.getElementById(id); };
+(function () {
+  'use strict';
 
-function shuffle(a) {
-  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
-  return a;
-}
-function show(id) { ["start", "quiz", "result"].forEach(function (s) { $(s).hidden = s !== id; }); window.scrollTo(0, 0); }
+  // a — правильный ответ, w — три неверных. Порядок вариантов перемешивается при каждом запуске.
+  var QUESTIONS = [
+    { t: 'ПОНЯТИЕ', q: 'Что такое коррупционное поведение?',
+      a: 'Сознательно выбранная модель действий, при которой человек использует служебное положение в личных интересах вопреки закону и нравственным нормам',
+      w: ['Случайная ошибка должностного лица при оформлении документов', 'Любое нарушение трудовой дисциплины на работе', 'Действия, которые человек совершает только под физическим принуждением'] },
+    { t: 'ПРОФИЛАКТИКА', q: 'Что, согласно презентации, сдерживает от коррупции сильнее?',
+      a: 'Неотвратимость ответственности',
+      w: ['Суровость наказания', 'Размер заработной платы', 'Количество проверяющих органов'] },
+    { t: 'ЛИЧНОСТЬ И СИТУАЦИЯ', q: 'Где, по теории «гнилых яблок», кроется причина коррупции?',
+      a: 'В самом человеке: в его жадности, слабых моральных принципах и недостатке самоконтроля',
+      w: ['В среде, где принято давать и брать взятки', 'В несовершенстве законов', 'В низком уровне жизни всего общества'] },
+    { t: 'ЛИЧНОСТЬ И СИТУАЦИЯ', q: 'Какой практический вывод следует из теории «гнилой бочки»?',
+      a: 'Нужно менять условия, правила и культуру организации',
+      w: ['Нужно тщательно отбирать кандидатов на должности и удалять нарушителей', 'Достаточно ужесточить наказание для отдельных лиц', 'Ничего менять не нужно: коррупция — это свойство характера'] },
+    { t: 'МОТИВЫ', q: 'Желание помочь «своим» — родственникам, друзьям, коллегам — и получить их поддержку взамен — это мотив…',
+      a: 'групповой лояльности',
+      w: ['корысти', 'потребности в безопасности', 'стремления к власти и статусу'] },
+    { t: 'ТРЕУГОЛЬНИК КРЕССИ', q: 'Из каких элементов состоит треугольник мошенничества Д. Кресси?',
+      a: 'Давление (мотив), возможность, рационализация',
+      w: ['Монополия, дискреция, ответственность', 'Мотив, способность, результат', 'Жадность, страх, безнаказанность'] },
+    { t: 'ТРЕУГОЛЬНИК КРЕССИ', q: 'Какой четвёртый элемент добавили Д. Вольф и Д. Хермансон в «алмазе мошенничества» (2004)?',
+      a: 'Способность',
+      w: ['Жадность', 'Авторитет', 'Вознаграждение'] },
+    { t: 'ФОРМУЛА КЛИТГААРДА', q: 'Какой элемент формулы К = М + Д − О уменьшает коррупцию?',
+      a: 'Ответственность (подотчётность, контроль и неотвратимость наказания)',
+      w: ['Монополия на принятие решений', 'Дискреция (свобода усмотрения)', 'Все три элемента одинаково снижают коррупцию'] },
+    { t: 'ФОРМУЛА КЛИТГААРДА', q: 'Что, с психологической точки зрения, создают у должностного лица монополия и свобода усмотрения?',
+      a: 'Ощущение власти и вседозволенности',
+      w: ['Чувство вины', 'Страх наказания', 'Стремление к прозрачности'] },
+    { t: 'САМООПРАВДАНИЕ', q: 'Как, по теории когнитивного диссонанса Л. Фестингера (1957), человек снимает дискомфорт от поступка, противоречащего убеждениям?',
+      a: 'Меняет отношение к поступку и убеждает себя, что нарушение не так уж серьёзно',
+      w: ['Всегда отказывается от поступка', 'Публично признаёт свою вину', 'Меняет место работы'] },
+    { t: 'САМООПРАВДАНИЕ', q: 'Что показали исследования Н. Мазар, О. Амир и Д. Ариели (2008)?',
+      a: 'Большинство людей нарушает правила лишь немного, чтобы сохранить образ честного человека',
+      w: ['Люди обманывают в максимально возможной степени, когда это безопасно', 'Напоминание о моральных нормах увеличивает количество обмана', 'Обманывают только люди с низким доходом'] },
+    { t: 'САМООПРАВДАНИЕ', q: 'Что означает моральное отчуждение в концепции Альберта Бандуры?',
+      a: 'Человек временно «отключает» самоосуждение: смягчает слова, перекладывает ответственность, обесценивает последствия',
+      w: ['Человек усиливает самоконтроль и признаёт вину', 'Человек полностью утрачивает способность отличать добро от зла', 'Человек добровольно уходит из коллектива'] },
+    { t: 'ТЕХНИКИ НЕЙТРАЛИЗАЦИИ', q: 'Сколько приёмов оправдания нарушения описали Г. Сайкс и Д. Матза (1957)?',
+      a: 'Пять',
+      w: ['Три', 'Четыре', 'Семь'] },
+    { t: 'ТЕХНИКИ НЕЙТРАЛИЗАЦИИ', q: 'Фраза «Те, кто меня критикует, сами берут взятки» — это техника…',
+      a: 'осуждения осуждающих',
+      w: ['отрицания вреда', 'отрицания ответственности', 'апелляции к высшим ценностям'] },
+    { t: 'СОЦИАЛЬНАЯ СРЕДА', q: 'Что показали эксперименты Соломона Аша (1950-е годы)?',
+      a: 'Многие люди соглашаются с заведомо неверным мнением группы',
+      w: ['Люди охотно выполняют неправомерные указания руководителя', 'Нормы поведения не зависят от окружения', 'Группа всегда принимает верные решения'] },
+    { t: 'СОЦИАЛЬНАЯ СРЕДА', q: 'Какую склонность показали эксперименты Стэнли Милгрэма (начало 1960-х годов)?',
+      a: 'Выполнять неправомерные указания руководителя, перекладывая ответственность на него',
+      w: ['Подстраиваться под мнение большинства в группе', 'Жертвовать собой ради коллектива', 'Отказываться выполнять любые приказы'] },
+    { t: 'СОЦИАЛЬНАЯ СРЕДА', q: 'От чего зависело число парковочных нарушений дипломатов ООН в Нью-Йорке, пока они были защищены от штрафов (Р. Фишман и Э. Мигель, 2007)?',
+      a: 'От уровня коррупции в стране дипломата',
+      w: ['От стажа работы дипломата', 'От марки автомобиля', 'От времени года'] },
+    { t: 'ЛИЧНОСТНЫЕ ОСОБЕННОСТИ', q: 'Какие три черты входят в «тёмную триаду»?',
+      a: 'Макиавеллизм, нарциссизм, психопатия',
+      w: ['Жадность, лень, трусость', 'Конформизм, импульсивность, робость', 'Агрессивность, тревожность, замкнутость'] },
+    { t: 'ЛИЧНОСТНЫЕ ОСОБЕННОСТИ', q: 'На каком уровне морального развития по Л. Кольбергу человек ориентируется на наказание и личную выгоду?',
+      a: 'На доконвенциональном',
+      w: ['На конвенциональном', 'На постконвенциональном', 'Ориентация на наказание не зависит от уровня'] },
+    { t: 'СКОЛЬЗКАЯ ДОРОЖКА', q: 'Что показало исследование Ф. Джино и М. Базермана (2009)?',
+      a: 'Постепенное ухудшение поведения замечается и осуждается слабее, чем резкое',
+      w: ['Резкое ухудшение поведения замечается хуже постепенного', 'Мелкие нарушения всегда осуждаются строже крупных', 'Люди одинаково реагируют на постепенное и резкое ухудшение'] }
+  ];
 
-function begin() {
-  picks = Q.map(function () { return -1; });
-  order = Q.map(function () { return shuffle([0, 1, 2, 3]); });
-  cur = 0; show("quiz"); render();
-}
-function answered() { return picks.filter(function (p) { return p >= 0; }).length; }
+  var LETTERS = ['А', 'Б', 'В', 'Г'];
+  var N = QUESTIONS.length;
+  var app = document.getElementById('app');
+  var state = null;
 
-function render() {
-  var q = Q[cur];
-  $("num").textContent = "Вопрос " + (cur + 1) + " из " + Q.length;
-  $("done").textContent = "Отвечено: " + answered();
-  $("fill").style.width = (cur / Q.length * 100) + "%";
-  $("qtext").textContent = q.q;
-  var box = $("opts"); box.innerHTML = "";
-  order[cur].forEach(function (orig, pos) {
-    var b = document.createElement("button");
-    b.type = "button"; b.className = "opt";
-    b.setAttribute("aria-pressed", picks[cur] === orig ? "true" : "false");
-    var l = document.createElement("span"); l.className = "l"; l.textContent = LET[pos];
-    var t = document.createElement("span"); t.className = "t"; t.textContent = q.o[orig];
-    b.appendChild(l); b.appendChild(t);
-    b.addEventListener("click", function () { picks[cur] = orig; render(); });
-    box.appendChild(b);
-  });
-  $("back").disabled = cur === 0;
-  $("next").disabled = picks[cur] < 0;
-  $("next").textContent = cur === Q.length - 1 ? "Завершить" : "Далее";
-}
-
-function finish() {
-  var score = 0, wrong = [];
-  Q.forEach(function (q, i) { if (picks[i] === q.a) score++; else wrong.push(i); });
-  $("sc").textContent = score;
-  var m = score >= 18 ? "Отличный результат." : score >= 15 ? "Хороший результат." : score >= 10 ? "Неплохо, но материал стоит повторить." : "Стоит ещё раз просмотреть презентацию.";
-  $("msg").textContent = m + " Верных ответов: " + score + " из " + Q.length + ".";
-  var rv = $("review"); rv.innerHTML = "";
-  if (!wrong.length) {
-    var ok = document.createElement("p"); ok.textContent = "Ошибок нет, все ответы верные."; rv.appendChild(ok);
+  function shuffle(arr) {
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
   }
-  wrong.forEach(function (i) {
-    var d = document.createElement("div"); d.className = "item";
-    var a = document.createElement("p"); a.className = "q"; a.textContent = (i + 1) + ". " + Q[i].q;
-    var b = document.createElement("p"); b.className = "mine"; b.textContent = "Ваш ответ: " + Q[i].o[picks[i]];
-    var c = document.createElement("p"); c.className = "right"; c.textContent = "Верно: " + Q[i].o[Q[i].a];
-    d.appendChild(a); d.appendChild(b); d.appendChild(c); rv.appendChild(d);
+
+  function h(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined) e.textContent = text;
+    return e;
+  }
+
+  function clear() { while (app.firstChild) app.removeChild(app.firstChild); }
+  function toTop() { window.scrollTo(0, 0); }
+
+  function newRun() {
+    state = {
+      i: 0,
+      items: QUESTIONS.map(function (x) {
+        var opts = shuffle([x.a].concat(x.w));
+        return { x: x, opts: opts, correct: opts.indexOf(x.a), pick: null };
+      })
+    };
+  }
+
+  /* ---------- стартовый экран ---------- */
+  function showIntro() {
+    state = null;
+    clear();
+    var box = h('div', 'intro');
+
+    var bars = h('div', 'bars');
+    [['260px'], ['210px'], ['170px', 'y'], ['240px']].forEach(function (b) {
+      var d = h('div', b[1] || '');
+      d.style.width = b[0];
+      d.style.maxWidth = '100%';
+      bars.appendChild(d);
+    });
+    box.appendChild(bars);
+
+    box.appendChild(h('p', 'tag', 'ПРОВЕРКА ЗНАНИЙ'));
+    var title = h('h1');
+    title.appendChild(document.createTextNode('ПСИХОЛОГИЧЕСКИЕ ОСОБЕННОСТИ ПРИРОДЫ '));
+    title.appendChild(h('span', '', 'КОРРУПЦИОННОГО ПОВЕДЕНИЯ'));
+    box.appendChild(title);
+    box.appendChild(h('p', 'lead', 'Основы права, Основы антикоррупционной культуры.'));
+
+    var facts = h('div', 'facts');
+    [['20', 'вопросов'], ['4', 'варианта ответа'], ['20', 'максимальная оценка']].forEach(function (f) {
+      var d = h('div', 'fact');
+      d.appendChild(h('b', '', f[0]));
+      d.appendChild(h('span', '', f[1]));
+      facts.appendChild(d);
+    });
+    box.appendChild(facts);
+
+    var go = h('button', 'btn', 'НАЧАТЬ ТЕСТ →');
+    go.type = 'button';
+    go.addEventListener('click', function () { newRun(); showQuestion(); });
+    box.appendChild(go);
+
+    app.appendChild(box);
+    toTop();
+    go.focus({ preventScroll: true });
+  }
+
+  /* ---------- вопрос ---------- */
+  function showQuestion() {
+    clear();
+    var it = state.items[state.i];
+
+    var top = h('div', 'top');
+    top.appendChild(h('h2', '', 'ВОПРОС ' + (state.i + 1) + ' ИЗ ' + N));
+    top.appendChild(h('p', 'tag', it.x.t));
+    app.appendChild(top);
+
+    var prog = h('div', 'progress');
+    prog.setAttribute('role', 'img');
+    prog.setAttribute('aria-label', 'Вопрос ' + (state.i + 1) + ' из ' + N);
+    for (var k = 0; k < N; k++) {
+      var seg = h('i', k < state.i ? 'done' : (k === state.i ? 'now' : ''));
+      if (k < state.i && state.items[k].pick === null) seg.className = '';
+      prog.appendChild(seg);
+    }
+    app.appendChild(prog);
+
+    app.appendChild(h('p', 'qtext', it.x.q));
+
+    var list = h('div', 'opts');
+    list.setAttribute('role', 'radiogroup');
+    list.setAttribute('aria-label', 'Варианты ответа');
+    var buttons = [];
+    it.opts.forEach(function (text, idx) {
+      var b = h('button', 'opt');
+      b.type = 'button';
+      b.setAttribute('role', 'radio');
+      b.appendChild(h('span', 'let', LETTERS[idx]));
+      b.appendChild(h('span', 'txt', text));
+      b.addEventListener('click', function () { choose(idx); });
+      buttons.push(b);
+      list.appendChild(b);
+    });
+    app.appendChild(list);
+
+    var nav = h('div', 'nav');
+    var back = h('button', 'btn ghost', '← НАЗАД');
+    back.type = 'button';
+    back.disabled = state.i === 0;
+    back.addEventListener('click', function () { state.i--; showQuestion(); });
+    var next = h('button', 'btn', state.i === N - 1 ? 'ЗАВЕРШИТЬ ТЕСТ' : 'ДАЛЕЕ →');
+    next.type = 'button';
+    next.addEventListener('click', goNext);
+    nav.appendChild(back);
+    nav.appendChild(next);
+    app.appendChild(nav);
+
+    function paint() {
+      buttons.forEach(function (b, idx) {
+        var on = it.pick === idx;
+        b.className = 'opt' + (on ? ' sel' : '');
+        b.setAttribute('aria-checked', on ? 'true' : 'false');
+      });
+      next.disabled = it.pick === null;
+    }
+    function choose(idx) { it.pick = idx; paint(); }
+    function goNext() {
+      if (it.pick === null) return;
+      if (state.i === N - 1) { showResult(); } else { state.i++; showQuestion(); }
+    }
+    paint();
+    state.choose = choose;
+    state.goNext = goNext;
+    toTop();
+  }
+
+  /* ---------- результат ---------- */
+  function showResult() {
+    clear();
+    var score = state.items.filter(function (it) { return it.pick === it.correct; }).length;
+
+    var box = h('div', 'scorebox');
+    box.appendChild(h('p', 'tag', 'РЕЗУЛЬТАТ ТЕСТА'));
+    var sc = h('p', 'score');
+    sc.appendChild(document.createTextNode(String(score)));
+    box.appendChild(sc);
+    box.appendChild(h('p', '', 'Оценка: ' + score + ' из 20. Правильных ответов: ' + score + ', неправильных: ' + (N - score) + '.'));
+    app.appendChild(box);
+
+    var retry = h('button', 'btn', 'ПРОЙТИ ЗАНОВО');
+    retry.type = 'button';
+    retry.addEventListener('click', function () { newRun(); showQuestion(); });
+    app.appendChild(retry);
+
+    var head = h('div', 'top');
+    head.style.marginTop = '44px';
+    head.appendChild(h('h2', '', 'РАЗБОР ОТВЕТОВ'));
+    head.appendChild(h('p', 'tag', 'ВОПРОСЫ И ПРАВИЛЬНЫЕ ОТВЕТЫ'));
+    app.appendChild(head);
+
+    var review = h('div', 'review');
+    state.items.forEach(function (it, n) {
+      var ok = it.pick === it.correct;
+      var row = h('div', 'rv');
+      row.appendChild(h('div', 'num', String(n + 1)));
+      var body = h('div');
+
+      var meta = h('div', 'meta');
+      meta.appendChild(h('span', 'badge ' + (ok ? 'ok' : 'bad'), ok ? 'ВЕРНО' : 'НЕВЕРНО'));
+      meta.appendChild(h('span', 'tag', it.x.t));
+      body.appendChild(meta);
+
+      body.appendChild(h('p', 'q', it.x.q));
+
+      if (!ok) {
+        var w = h('p', 'ans wrong');
+        w.appendChild(h('span', 'lab', 'ВАШ ОТВЕТ'));
+        w.appendChild(document.createTextNode(it.pick === null ? 'ответ не выбран' : it.opts[it.pick]));
+        body.appendChild(w);
+      }
+      var r = h('p', 'ans right');
+      r.appendChild(h('span', 'lab', ok ? 'ВАШ ОТВЕТ И ПРАВИЛЬНЫЙ ОТВЕТ' : 'ПРАВИЛЬНЫЙ ОТВЕТ'));
+      r.appendChild(document.createTextNode(it.x.a));
+      body.appendChild(r);
+
+      row.appendChild(body);
+      review.appendChild(row);
+    });
+    app.appendChild(review);
+
+    var again = h('button', 'btn', 'ПРОЙТИ ЗАНОВО');
+    again.type = 'button';
+    again.style.marginTop = '30px';
+    again.addEventListener('click', function () { newRun(); showQuestion(); });
+    app.appendChild(again);
+
+    state.choose = null;
+    state.goNext = null;
+    toTop();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!state || !state.choose) return;
+    if (e.key >= '1' && e.key <= '4') { state.choose(Number(e.key) - 1); }
+    else if (e.key === 'Enter') {
+      var a = document.activeElement;
+      if (a && a.tagName === 'BUTTON') { return; } // Enter на кнопке срабатывает сам
+      e.preventDefault();
+      state.goNext();
+    }
   });
-  rv.hidden = true; $("toggle").textContent = "Показать разбор ошибок";
-  show("result");
-}
 
-$("go").addEventListener("click", begin);
-$("again").addEventListener("click", begin);
-$("back").addEventListener("click", function () { if (cur > 0) { cur--; render(); } });
-$("next").addEventListener("click", function () { if (cur < Q.length - 1) { cur++; render(); } else { finish(); } });
-$("toggle").addEventListener("click", function () {
-  var rv = $("review"); rv.hidden = !rv.hidden;
-  $("toggle").textContent = rv.hidden ? "Показать разбор ошибок" : "Скрыть разбор ошибок";
-});
+  showIntro();
+})();
 </script>
-
-</body></html>
+</body>
+</html>
